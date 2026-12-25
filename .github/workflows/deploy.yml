@@ -27,4 +27,4 @@ jobs:
             mkdir -p .next/standalone/public
             cp -r public/* .next/standalone/public/
             cp -r .next/static .next/standalone/.next/
-            sudo pm2 reload mashiro-blog
+            sudo pm2 startOrReload deploy/ecosystem.config.js
