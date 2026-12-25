@@ -7,8 +7,7 @@ module.exports = {
   apps: [
     {
       name: "mashiro-blog",
-      script: "node_modules/.bin/next",
-      args: "start",
+      script: ".next/standalone/server.js",
       cwd: "/var/www/blog",
       env_file: "/var/www/blog/.env",
       instances: 1,

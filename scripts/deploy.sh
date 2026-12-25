@@ -15,6 +15,7 @@ rsync -avz --delete \
   --exclude 'node_modules' \
   --exclude '.env' \
   --exclude '.next' \
+  --exclude 'dev.db' \
   --exclude 'public/live2d*/' \
   --exclude 'public/live2d.min.js' \
   ./ "${VPS_USER}@${VPS_HOST}:${VPS_PATH}/"
@@ -23,11 +24,13 @@ echo "🔨 服务器上安装 + 构建 + 重启..."
 ssh "${VPS_USER}@${VPS_HOST}" << 'ENDSSH'
   set -e
   cd /var/www/blog
-  npm install --omit=dev
+  npm ci
   npx prisma generate
   npx next build
   npx prisma db push
-  cp -r public .next/standalone/
+  rm -rf .next/standalone/public .next/standalone/.next/static
+  mkdir -p .next/standalone/public
+  cp -r public/* .next/standalone/public/
   cp -r .next/static .next/standalone/.next/
   pm2 reload deploy/ecosystem.config.js
   echo "✅ 部署完成"

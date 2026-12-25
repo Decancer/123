@@ -19,11 +19,11 @@ jobs:
             git remote set-url origin git@github.com:Decancer/123.git || true
             git fetch origin main
             git reset --hard origin/main
-            npm install --omit=dev
-            npm install --save-dev prisma @types/node typescript tsx
+            npm ci
             npx prisma generate
             npm run build
             npx prisma db push
+            rm -rf .next/standalone/public .next/standalone/.next/static
             mkdir -p .next/standalone/public
             cp -r public/* .next/standalone/public/
             cp -r .next/static .next/standalone/.next/
